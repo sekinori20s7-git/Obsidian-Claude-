@@ -112,6 +112,11 @@ body {
 }
 .goals b { font-weight: 700; }
 .goals small { display: block; color: var(--muted); font-size: 12px; }
+.club-block { padding: 0; overflow: hidden; gap: 0; }
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.club-text { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.club-text p { margin: 0; font-size: 14px; }
 button:focus-visible, .card:focus-visible, a:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
 .foot { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
@@ -168,6 +173,16 @@ button:focus-visible, .card:focus-visible, a:focus-visible { outline: 2px solid 
       <span class="label">みらいOne青春クラブ · Instagram</span>
       <span class="val"><a href="https://www.instagram.com/miraione_run_2022/" target="_blank" rel="noopener">@miraione_run_2022</a></span>
       <button class="btn" data-copy="link">名刺URLをコピー</button>
+    </div>
+  </section>
+
+  <section class="block club-block" aria-label="みらいOne青春クラブ">
+    <figure class="photo">
+      <img src="club.jpg" alt="みらいOne青春クラブのメンバー集合写真。朝日の当たる公園のランニングコースで" width="1400" height="1050" loading="lazy">
+    </figure>
+    <div class="club-text">
+      <span class="label">Club · みらいOne青春クラブ</span>
+      <p>朝の公園から、海辺のロード、山のトレイルまで。一緒に走る仲間を募集しています。</p>
     </div>
   </section>
 
