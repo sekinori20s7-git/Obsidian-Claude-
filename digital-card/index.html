@@ -1,9 +1,9 @@
 <title>Oceantrail Runner Card</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-/* Layout: one centered card (front = identity, back = QR), shore-to-ridge line art across the card */
+/* Layout: one centered card (front = identity, back = QR), shore-to-ridge line art; contact + goals stacked below */
 :root {
   --bg: #e8eef0;
   --ink: #0d2a3a;
@@ -14,6 +14,7 @@
   --trail: #8fbf6a;
   --sand: #e9d7b0;
   --line: rgba(13,42,58,.14);
+  --surface: rgba(255,255,255,.55);
   --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -22,12 +23,14 @@
   :root:not([data-theme="light"]) {
     --bg: #071a24; --ink: #e3edf0; --muted: #8aa4b1; --card: #0f4560; --card-ink: #f3f7f6;
     --sea: #5cc3de; --trail: #a3d47d; --sand: #efdfbd; --line: rgba(227,237,240,.14);
+    --surface: rgba(255,255,255,.04);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #071a24; --ink: #e3edf0; --muted: #8aa4b1; --card: #0f4560; --card-ink: #f3f7f6;
   --sea: #5cc3de; --trail: #a3d47d; --sand: #efdfbd; --line: rgba(227,237,240,.14);
+  --surface: rgba(255,255,255,.04);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -40,7 +43,7 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: flex; flex-direction: column; align-items: center; gap: 28px;
 }
-.stage { width: 100%; max-width: 440px; perspective: 1400px; }
+.stage { width: 100%; max-width: 460px; perspective: 1400px; }
 .card {
   position: relative; width: 100%; aspect-ratio: 91 / 55; max-width: 100%;
   transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1);
@@ -56,47 +59,60 @@ body {
 .back { transform: rotateY(180deg); background: var(--sand); color: #0d2a3a; display: grid; place-items: center; }
 .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .front-inner {
-  position: relative; height: 100%; padding: 7% 8%;
+  position: relative; height: 100%; padding: 6.5% 7.5%;
   display: flex; flex-direction: column; justify-content: space-between;
 }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .eyebrow {
-  font-family: var(--font-mono); font-size: clamp(9px, 2.3vw, 11px);
+  font-family: var(--font-mono); font-size: clamp(8px, 2.1vw, 10.5px);
   letter-spacing: .14em; text-transform: uppercase; color: var(--sand); opacity: .9;
 }
 .title {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(20px, 6.4vw, 30px); line-height: 1.05; letter-spacing: -.01em;
-  margin: 0; text-wrap: balance;
+  font-size: clamp(17px, 5.4vw, 26px); line-height: 1.05; letter-spacing: -.01em;
+  margin: 0;
 }
-.title span { color: var(--trail); display: block; }
-.name { font-weight: 700; font-size: clamp(15px, 4.2vw, 19px); letter-spacing: .04em; margin: 0; }
-.name small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: .62em; letter-spacing: .12em; opacity: .75; }
+.title span { color: var(--trail); }
+.who { display: grid; gap: 2px; }
+.name-jp { font-weight: 900; font-size: clamp(19px, 5.6vw, 26px); letter-spacing: .12em; margin: 0; line-height: 1.2; }
+.name-en { font-family: var(--font-mono); font-size: clamp(9px, 2.4vw, 11.5px); letter-spacing: .14em; opacity: .8; }
+.club { font-size: clamp(10px, 2.8vw, 13px); font-weight: 700; color: var(--sand); margin-top: 2px; }
+
 .qr-wrap { display: flex; align-items: center; gap: 6%; padding: 6% 8%; width: 100%; }
 #qr { background: #fff; padding: 8px; border-radius: 8px; flex: 0 0 auto; width: 42%; aspect-ratio: 1; }
 #qr img, #qr canvas { width: 100% !important; height: auto !important; display: block; }
 .qr-text { min-width: 0; }
 .qr-text b { font-family: var(--font-display); font-size: clamp(12px, 3.4vw, 15px); display: block; line-height: 1.3; }
-.qr-text p { margin: .4em 0 0; font-size: clamp(10px, 2.8vw, 12px); line-height: 1.5; color: #3d5866; }
+.qr-text p { margin: .4em 0 0; font-size: clamp(10px, 2.8vw, 12px); line-height: 1.5; color: #3d5866; overflow-wrap: anywhere; }
 
 .hint { font-size: 12px; color: var(--muted); margin: -12px 0 0; text-align: center; }
-.panel { width: 100%; max-width: 440px; display: grid; gap: 14px; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; padding: 4px; gap: 4px; }
+.panel { width: 100%; max-width: 460px; display: grid; gap: 14px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 10px; padding: 4px; gap: 4px; }
 .seg button {
-  font: 700 13px var(--font-body); color: var(--muted); background: transparent;
-  border: 0; border-radius: 7px; padding: 10px 8px; cursor: pointer;
+  font: 700 12.5px var(--font-body); color: var(--muted); background: transparent;
+  border: 0; border-radius: 7px; padding: 10px 4px; cursor: pointer; line-height: 1.3;
 }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.row { display: flex; gap: 8px; align-items: stretch; }
-.url {
-  flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12px; color: var(--ink);
-  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: transparent;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all;
-}
+
+.block { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px; display: grid; gap: 12px; }
+.label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.item .label { grid-column: 1 / -1; }
+.val { min-width: 0; font-size: 14px; overflow-wrap: anywhere; user-select: all; }
+.val a { color: var(--ink); text-decoration-color: var(--sea); text-underline-offset: 3px; }
 .btn {
-  font: 700 13px var(--font-body); border: 0; border-radius: 10px; padding: 10px 16px;
+  font: 700 12.5px var(--font-body); border: 0; border-radius: 8px; padding: 8px 12px;
   background: var(--sea); color: #04202c; cursor: pointer; white-space: nowrap;
 }
-button:focus-visible, .card:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+.goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.goals li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; }
+.goals .tag {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--card-ink);
+  background: var(--card); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.goals b { font-weight: 700; }
+.goals small { display: block; color: var(--muted); font-size: 12px; }
+button:focus-visible, .card:focus-visible, a:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
 .foot { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
@@ -105,20 +121,21 @@ button:focus-visible, .card:focus-visible { outline: 2px solid var(--sea); outli
   <div class="card" id="card" tabindex="0" role="button" aria-label="名刺を裏返す">
     <div class="face front">
       <svg class="art" viewBox="0 0 910 550" preserveAspectRatio="none" aria-hidden="true">
-        <!-- ridge / trail profile -->
-        <path d="M0 330 L120 300 L190 318 L280 230 L340 262 L430 170 L520 240 L590 205 L680 280 L760 250 L910 300 L910 550 L0 550 Z" fill="rgba(143,191,106,.13)"/>
-        <path d="M0 330 L120 300 L190 318 L280 230 L340 262 L430 170 L520 240 L590 205 L680 280 L760 250 L910 300" fill="none" stroke="var(--trail)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-        <circle cx="430" cy="170" r="7" fill="var(--trail)"/>
-        <!-- sea -->
-        <path d="M0 430 Q60 410 120 430 T240 430 T360 430 T480 430 T600 430 T720 430 T840 430 T960 430 L910 550 L0 550 Z" fill="var(--sea)" opacity=".35"/>
-        <path d="M0 470 Q60 452 120 470 T240 470 T360 470 T480 470 T600 470 T720 470 T840 470 T960 470 L910 550 L0 550 Z" fill="var(--sea)" opacity=".55"/>
+        <path d="M0 330 L120 300 L190 318 L280 230 L340 262 L430 170 L520 240 L590 205 L680 280 L760 250 L910 300 L910 550 L0 550 Z" fill="rgba(143,191,106,.10)"/>
+        <path d="M0 330 L120 300 L190 318 L280 230 L340 262 L430 170 L520 240 L590 205 L680 280 L760 250 L910 300" fill="none" stroke="var(--trail)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".7"/>
+        <circle cx="430" cy="170" r="7" fill="var(--trail)" opacity=".8"/>
+        <path d="M0 440 Q60 420 120 440 T240 440 T360 440 T480 440 T600 440 T720 440 T840 440 T960 440 L910 550 L0 550 Z" fill="var(--sea)" opacity=".3"/>
+        <path d="M0 480 Q60 462 120 480 T240 480 T360 480 T480 480 T600 480 T720 480 T840 480 T960 480 L910 550 L0 550 Z" fill="var(--sea)" opacity=".5"/>
       </svg>
       <div class="front-inner">
-        <div class="eyebrow">Sea level 0 m → Summit</div>
-        <div>
-          <h1 class="title">Oceantrail<span>Runner</span></h1>
+        <div class="top">
+          <h1 class="title">Oceantrail <span>Runner</span></h1>
         </div>
-        <p class="name" id="name">YOUR NAME<small id="name-en">海から山へ、走ってつなぐ</small></p>
+        <div class="who">
+          <p class="name-jp">関川 倫廉</p>
+          <div class="name-en">NORIYUKI SEKIKAWA</div>
+          <div class="club">みらいOne青春クラブ 代表</div>
+        </div>
       </div>
     </div>
     <div class="face back">
@@ -136,54 +153,92 @@ button:focus-visible, .card:focus-visible { outline: 2px solid var(--sea); outli
 
 <div class="panel">
   <div class="seg" role="group" aria-label="QRコードの内容">
-    <button id="mode-link" aria-pressed="true">名刺ページのQR</button>
-    <button id="mode-vcard" aria-pressed="false">連絡先登録のQR</button>
+    <button id="mode-link" data-mode="link" aria-pressed="true">名刺ページ</button>
+    <button id="mode-insta" data-mode="insta" aria-pressed="false">みらいOne<br>Instagram</button>
+    <button id="mode-vcard" data-mode="vcard" aria-pressed="false">連絡先に登録</button>
   </div>
-  <div class="row">
-    <div class="url" id="url"></div>
-    <button class="btn" id="copy">リンクをコピー</button>
-  </div>
+
+  <section class="block" aria-label="連絡先">
+    <div class="item">
+      <span class="label">Mail</span>
+      <span class="val" id="mail">confortablelife.27@gmail.com</span>
+      <button class="btn" data-copy="mail">コピー</button>
+    </div>
+    <div class="item">
+      <span class="label">みらいOne青春クラブ · Instagram</span>
+      <span class="val"><a href="https://www.instagram.com/miraione_run_2022/" target="_blank" rel="noopener">@miraione_run_2022</a></span>
+      <button class="btn" data-copy="link">名刺URLをコピー</button>
+    </div>
+  </section>
+
+  <section class="block" aria-label="目標">
+    <span class="label">Goals · 3年以内</span>
+    <ul class="goals">
+      <li><span class="tag">UTMB</span><div><b>UTMBに挑戦する</b><small>Chamonix-Mont-Blanc · 約170 km / 累積標高 約10,000 m</small></div></li>
+      <li><span class="tag">100人</span><div><b>クラブメンバーを100人に</b><small>みらいOne青春クラブ</small></div></li>
+    </ul>
+  </section>
 </div>
 <div class="foot">OCEANTRAIL RUNNER · DIGITAL CARD</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const CARD = {
-  name: "YOUR NAME",
+  nameJp: "関川 倫廉",
+  nameEn: "Noriyuki Sekikawa",
   title: "Oceantrail Runner",
+  org: "みらいOne青春クラブ",
+  role: "代表",
+  email: "confortablelife.27@gmail.com",
+  insta: "https://www.instagram.com/miraione_run_2022/",
   url: "https://claude.ai/artifact/M7KhVoSsZAQ26FFwBTrHoM"
 };
-const vcard = ["BEGIN:VCARD","VERSION:3.0","FN:" + CARD.name,"TITLE:" + CARD.title,"URL:" + CARD.url,"END:VCARD"].join("\r\n");
+const vcard = [
+  "BEGIN:VCARD", "VERSION:3.0",
+  "N:関川;倫廉;;;", "FN:" + CARD.nameJp,
+  "X-PHONETIC-LAST-NAME:Sekikawa", "X-PHONETIC-FIRST-NAME:Noriyuki",
+  "ORG:" + CARD.org, "TITLE:" + CARD.role + " / " + CARD.title,
+  "EMAIL;TYPE=INTERNET:" + CARD.email,
+  "URL:" + CARD.insta,
+  "NOTE:" + CARD.title + " / 電子名刺 " + CARD.url,
+  "END:VCARD"
+].join("\r\n");
+const MODES = {
+  link:  { text: CARD.url,   title: "この名刺を開く",       desc: "スマホのカメラで読み取ると、この電子名刺が開きます。" },
+  insta: { text: CARD.insta, title: "みらいOne Instagram", desc: "@miraione_run_2022 のプロフィールが開きます。" },
+  vcard: { text: vcard,      title: "連絡先に登録",         desc: "名前・肩書・メール・Instagramをスマホの連絡先に登録できます。" }
+};
 const qrEl = document.getElementById("qr");
 const card = document.getElementById("card");
-const btnLink = document.getElementById("mode-link");
-const btnV = document.getElementById("mode-vcard");
-document.getElementById("url").textContent = CARD.url;
+const segBtns = document.querySelectorAll(".seg button");
 
 function draw(mode) {
+  const m = MODES[mode];
   qrEl.innerHTML = "";
   if (window.QRCode) {
-    new QRCode(qrEl, { text: mode === "vcard" ? vcard : CARD.url, width: 256, height: 256,
-      colorDark: "#0d2a3a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    new QRCode(qrEl, { text: m.text, width: 320, height: 320,
+      colorDark: "#0d2a3a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
   } else {
     qrEl.textContent = "QRを読み込めませんでした";
   }
-  btnLink.setAttribute("aria-pressed", mode === "link");
-  btnV.setAttribute("aria-pressed", mode === "vcard");
-  document.getElementById("qr-title").textContent = mode === "vcard" ? "連絡先に追加" : "この名刺を開く";
-  document.getElementById("qr-desc").textContent = mode === "vcard"
-    ? "読み取ると、名前と肩書がスマホの連絡先に登録できます。"
-    : "スマホのカメラで読み取ると、この電子名刺が開きます。";
+  segBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  document.getElementById("qr-title").textContent = m.title;
+  document.getElementById("qr-desc").textContent = m.desc;
 }
 function flip() { card.classList.toggle("flipped"); }
 card.addEventListener("click", flip);
 card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
-btnLink.addEventListener("click", () => { draw("link"); card.classList.add("flipped"); });
-btnV.addEventListener("click", () => { draw("vcard"); card.classList.add("flipped"); });
-document.getElementById("copy").addEventListener("click", e => {
-  const b = e.currentTarget;
-  navigator.clipboard.writeText(CARD.url).then(() => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = "リンクをコピー", 1800); })
-    .catch(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById("url")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "選択しました"; });
-});
+segBtns.forEach(b => b.addEventListener("click", () => { draw(b.dataset.mode); card.classList.add("flipped"); }));
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+  const text = b.dataset.copy === "mail" ? CARD.email : CARD.url;
+  const orig = b.textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = orig, 1800); })
+    .catch(() => {
+      const el = b.dataset.copy === "mail" ? document.getElementById("mail") : null;
+      if (el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      b.textContent = "長押しでコピー";
+    });
+}));
 draw("link");
 </script>
