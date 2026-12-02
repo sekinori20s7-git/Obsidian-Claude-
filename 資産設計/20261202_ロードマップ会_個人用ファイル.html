@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>私の5年資産ロードマップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--rule:light-dark(#d9dee2,#2a3a43);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--pale:light-dark(#e3ecf0,#18262e);--q1:light-dark(#b7c3cb,#4a5c66);--q2:light-dark(#7e94a2,#6f8896);--field:light-dark(#fff,#0c1418)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(26px,3.6vw,40px)/1.2 "Noto Serif JP",serif;margin:0}
+.lock{display:inline-block;margin-top:6px;font-size:14px;color:var(--slate);background:var(--pale);padding:4px 10px;border-radius:4px}
+nav{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-top:16px}
+nav a{padding:10px 16px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav a.on{color:var(--ink);border-color:var(--red)}
+h2{font:700 clamp(20px,2.3vw,26px)/1.3 "Noto Serif JP",serif;margin:0 0 4px}
+h3{font-size:16px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--rule)}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.side{position:sticky;top:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--q2);border-radius:4px;padding:8px 10px;width:100%}
+textarea{min-height:200px;resize:vertical;font-size:14px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
+.u{position:relative}.u input{padding-right:3.2em;text-align:right}.u span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:4px 6px 6px 0;border-bottom:1.5px solid var(--ink)}
+.tbl td{padding:5px 6px 5px 0;border-bottom:1px solid var(--rule)}
+.tbl td:first-child input{text-align:left}
+.tbl tfoot td{font-weight:700;padding-top:8px;white-space:nowrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:4px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--q2)}
+.link{background:none;border:0;color:var(--slate);font:inherit;font-size:14px;cursor:pointer;padding:4px}
+.fig{position:relative;height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+.ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.k{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule)}
+.k span{display:block;font-size:13px;color:var(--mute)}
+.k strong{font:700 clamp(21px,2.4vw,27px)/1.25 "Noto Serif JP",serif;white-space:nowrap}
+.k.hot strong{color:var(--red)}
+.scen,.hist{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.scen th,.scen td,.hist th,.hist td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.scen th,.hist th{font-size:13px;color:var(--mute);font-weight:500}
+.scen th:first-child,.scen td:first-child,.hist th:first-child,.hist td:first-child{text-align:left}
+.note{font-size:13px;color:var(--mute)}
+.panel{background:var(--pale);padding:16px 18px;border-radius:4px}
+.share{border:2px solid var(--red);border-radius:4px;padding:14px 16px;margin-top:14px}
+.share b.big{font:700 28px/1.2 "Noto Serif JP",serif;color:var(--red);white-space:nowrap}
+.status{font-size:14px;color:var(--mute);min-height:1.6em}
+#gstat:empty{display:none}
+.scroll{overflow-x:auto}
+.msel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.msel select{width:auto}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:600px){nav a{padding:8px 10px;font-size:15px}.hist{font-size:13px}.hist th,.hist td{padding:6px 4px}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <h1>私の5年資産ロードマップ</h1>
+ <span class="lock">🔒 入力した金額は、このPCのこのブラウザの中にだけ保存されます。どこにも送信されません</span>
+ <nav id="nav"><a href="#plan" data-t="plan">① 設計</a><a href="#month" data-t="month">② 毎月の記録</a><a href="#backup" data-t="backup">③ バックアップ</a></nav>
+</div></header>
+<main class="band"><div class="wrap">
+<p class="status" id="gstat"></p>
+
+<section id="t-plan">
+ <div class="grid"><div>
+  <h2>ワーク：5年後の設計図</h2>
+  <p class="sub">単位はすべて万円。入力すると自動で保存されます。</p>
+  <h3 style="border:0;padding:0;margin-top:6px">① 5年後に欲しい年間の所得</h3>
+  <div class="f">
+   <div><label for="p_income">年間所得</label><div class="u"><input id="p_income" type="number" inputmode="decimal" placeholder="例 5000"><span>万円</span></div></div>
+   <div><label for="p_mult">倍率（×10＝利回り10%）</label><div class="u"><input id="p_mult" type="number" inputmode="decimal" placeholder="10"><span>倍</span></div></div>
+   <div><label for="p_start">開始月</label><input id="p_start" type="month"></div>
+  </div>
+  <h3>② 資産：現在と5年後の内訳</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th style="width:40%">資産</th><th>現在</th><th>5年後の目標</th><th></th></tr></thead><tbody id="arows"></tbody>
+  <tfoot><tr><td>合計</td><td id="a_now">0</td><td id="a_tgt">0</td><td></td></tr></tfoot></table></div>
+  <button class="link" id="addrow">＋ 行を追加</button>
+  <div class="f" style="margin-top:10px">
+   <div><label for="p_sale">不動産売却の手取り（任意）</label><div class="u"><input id="p_sale" type="number" inputmode="decimal" placeholder="0"><span>万円</span></div></div>
+   <div><label for="p_saley">売却する年</label><select id="p_saley"><option value="0">売却しない</option><option value="1">1年目</option><option value="2">2年目</option><option value="3">3年目</option><option value="4">4年目</option><option value="5">5年目</option></select></div>
+   <div><label for="p_yield">投資の利回り（年）</label><div class="u"><input id="p_yield" type="number" inputmode="decimal" placeholder="5"><span>%</span></div></div>
+  </div>
+  <h3>③ ビジネス：種銭づくり</h3>
+  <div class="f">
+   <div><label for="p_price">商品の単価</label><div class="u"><input id="p_price" type="number" inputmode="decimal" placeholder="例 100"><span>万円</span></div></div>
+   <div><label for="p_up">上位商品の単価</label><div class="u"><input id="p_up" type="number" inputmode="decimal" placeholder="例 300"><span>万円</span></div></div>
+   <div><label for="p_uprate">上位に進む割合</label><div class="u"><input id="p_uprate" type="number" inputmode="decimal" placeholder="例 35"><span>%</span></div></div>
+   <div><label for="p_keep">手残り率（売上比）</label><div class="u"><input id="p_keep" type="number" inputmode="decimal" placeholder="35"><span>%</span></div></div>
+  </div>
+  <p class="note" style="margin:8px 0 4px">年間の受講者数（年平均）。1年目は少なく、後半ほど増える想定（0.5→0.9→1.0→1.2→1.4倍）で計算します。</p>
+  <div class="f">
+   <div><label for="p_n1">最低限</label><div class="u"><input id="p_n1" type="number" inputmode="numeric" placeholder="例 5"><span>人/年</span></div></div>
+   <div><label for="p_n2">中</label><div class="u"><input id="p_n2" type="number" inputmode="numeric" placeholder="例 40"><span>人/年</span></div></div>
+   <div><label for="p_n3">目標</label><div class="u"><input id="p_n3" type="number" inputmode="numeric" placeholder="例 80"><span>人/年</span></div></div>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="fig" id="chart"></div>
+  <div class="legend"><span><i style="background:var(--q1)"></i>最低限</span><span><i style="background:var(--slate)"></i>中</span><span><i style="background:var(--red);height:4px"></i>目標（毎月の記録の計画線）</span><span><i style="background:var(--ink);height:1px"></i>必要資産</span><span>● 実績</span></div>
+  <div class="ks">
+   <div class="k hot"><span>必要な資産（所得×倍率）</span><strong id="k_need">—</strong></div>
+   <div class="k"><span>不足額（必要資産−現在）</span><strong id="k_gap">—</strong></div>
+   <div class="k"><span>目標シナリオの5年後</span><strong id="k_fin">—</strong></div>
+   <div class="k"><span>必要資産に届く受講者数</span><strong id="k_req">—</strong></div>
+  </div>
+  <table class="scen"><thead><tr><th>シナリオ</th><th>人/年</th><th>5年の売上</th><th>5年後の資産</th><th>達成率</th></tr></thead><tbody id="scen"></tbody></table>
+  <p class="note" id="insight"></p>
+ </aside></div>
+</section>
+
+<section id="t-month" hidden>
+ <div class="msel"><h2 style="margin:0">毎月の記録</h2><select id="m_month" aria-label="対象月"></select></div>
+ <div class="grid"><div>
+  <div class="f">
+   <div><label for="m_assets">月末の総資産</label><div class="u"><input id="m_assets" type="number" inputmode="decimal"><span>万円</span></div></div>
+   <div><label for="m_people">その月の成約人数</label><div class="u"><input id="m_people" type="number" inputmode="numeric"><span>人</span></div></div>
+   <div><label for="m_rev">その月の売上</label><div class="u"><input id="m_rev" type="number" inputmode="decimal"><span>万円</span></div></div>
+  </div>
+  <div class="share"><b>共有ページに入力する数字</b>（金額ではなく%だけを共有します）
+   <div class="f" style="margin-top:8px"><div><span class="note">計画に対する進み具合</span><br><b class="big" id="s_plan">—</b></div><div><span class="note">必要資産に対する達成率</span><br><b class="big" id="s_goal">—</b></div></div>
+  </div>
+  <h3>これまでの記録</h3>
+  <div class="scroll"><table class="hist"><thead><tr><th>月</th><th>総資産</th><th>計画</th><th>計画比</th><th>成約</th><th>売上</th></tr></thead><tbody id="hist"></tbody></table></div>
+ </div>
+ <aside class="side">
+  <div class="ks" id="m_ks"></div>
+  <div class="panel" style="margin-top:16px">
+   <b>AI壁打ち用の文面</b>
+   <p class="note" style="margin:6px 0 10px">今月の数字と計画を、Claudeへの相談文にまとめます。コピーしてClaudeのチャットに貼り付け、振り返りの内容を書き足して送ってください。金額が含まれるので、共有ページには貼らないでください。</p>
+   <button class="btn ghost" id="ai_copy">文面を作ってコピー</button> <span class="status" id="ai_stat"></span>
+   <textarea id="ai_txt" readonly aria-label="AI壁打ち用の文面" style="margin-top:10px"></textarea>
+  </div>
+ </aside></div>
+</section>
+
+<section id="t-backup" hidden>
+ <h2>バックアップ</h2>
+ <p class="sub">ブラウザの履歴やデータを消すと、入力内容も消えます。<b>月に1回、記録したらファイルに書き出しておきましょう。</b>別のPCで続きを入力したいときも、書き出したファイルを読み込めば引き継げます。</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+  <button class="btn red" id="exp">バックアップを書き出す</button>
+  <label class="btn ghost" for="imp" style="margin:0;display:inline-flex;align-items:center">バックアップを読み込む</label><input id="imp" type="file" accept="application/json,.json" hidden>
+ </div>
+ <p class="status" id="bstat"></p>
+ <div class="panel" style="margin-top:18px;max-width:46em"><b>保存のしくみ</b>
+  <ul style="margin:6px 0 0;padding-left:1.2em"><li>入力した内容は、このファイルを開いているブラウザの中にだけ保存されます</li><li>同じPCでも、別のブラウザ（ChromeとSafariなど）では見えません</li><li>このファイルの名前や置き場所を変えると、ブラウザによっては保存内容が見えなくなります。そのときはバックアップを読み込んでください</li></ul>
+ </div>
+</section>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const man=v=>{v=Math.round(v);return Math.abs(v)>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'億円':v.toLocaleString()+'万円'};
+const short=v=>v>=10000?(v/10000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'億':Math.round(v).toLocaleString()+'万';
+const RAMP=[0.5,0.9,1,1.2,1.4],KEY='roadmap5y.v1';
+const DEF_ROWS=['預金','株・投資信託','債券','iDeCo','NISA','暗号資産','保険','その他'];
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const addM=(m,k)=>{const [y,mo]=m.split('-').map(Number);return ym(new Date(y,mo-1+k,1))};
+const mIdx=(s,m)=>{const [a,b]=s.split('-').map(Number),[c,d]=m.split('-').map(Number);return (c-a)*12+(d-b)};
+const thisM=ym(new Date());
+let S={plan:{income:'',mult:'',start:thisM,rows:DEF_ROWS.map(n=>({n,now:'',tgt:''})),sale:'',saley:'0',yield:'',price:'',up:'',uprate:'',keep:'',n1:'',n2:'',n3:''},months:{}};
+let storeOk=true;
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.plan)S={plan:{...S.plan,...d.plan},months:d.months||{}}}}catch(e){storeOk=false}
+const plan=()=>S.plan;
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch(e){storeOk=false}status()},400)}
+function status(){$('gstat').textContent=storeOk?'':'このブラウザでは自動保存が使えません。③バックアップから、こまめにファイルへ書き出してください。'}
+
+function P(){const p=plan(),r=num(p.yield||5)/100,keep=num(p.keep||35)/100,price=num(p.price),up=num(p.up),ur=num(p.uprate)/100;
+ const now=p.rows.reduce((s,x)=>s+num(x.now),0),tgt=p.rows.reduce((s,x)=>s+num(x.tgt),0);
+ return {r,keep,price,up,ur,now,tgt,need:num(p.income)*num(p.mult||10),sale:num(p.sale),saley:+p.saley||0,perHead:price+ur*up}}
+function sim(people,p){p=p||P();let a=p.now;const path=[a];let rev=0;
+ for(let y=0;y<5;y++){const rv=people*RAMP[y]*p.perHead;rev+=rv;a=a*(1+p.r)+rv*p.keep*(1+p.r/2)+(p.saley===y+1?p.sale:0);path.push(a)}return {path,rev,fin:a}}
+function reqPeople(t,p){if(!(t>0)||!(p.perHead>0))return null;if(sim(0,p).fin>=t)return 0;let lo=0,hi=100000;for(let i=0;i<60;i++){const m=(lo+hi)/2;sim(m,p).fin<t?lo=m:hi=m}return hi>=99999?null:Math.ceil(hi)}
+function planAt(m){const k=mIdx(plan().start||thisM,m),path=sim(num(plan().n3)).path;if(k<=0)return path[0];if(k>=60)return path[5];const y=Math.floor(k/12),f=(k%12)/12,a=path[y],b=path[y+1];return a>0&&b>0?a*Math.pow(b/a,f):a+(b-a)*f}
+function pcts(a,m){const p=P(),goal=p.need||p.tgt,pl=planAt(m);return {goalPct:goal&&a?Math.round(a/goal*1000)/10:null,planPct:pl&&a?Math.round(a/pl*1000)/10:null,pl}}
+
+const FIELDS=['income','mult','start','sale','saley','yield','price','up','uprate','keep','n1','n2','n3'];
+function fillPlan(){FIELDS.forEach(f=>{$('p_'+f).value=plan()[f]??''});drawRows();calc()}
+function drawRows(){$('arows').innerHTML=plan().rows.map((x,i)=>`<tr><td><input data-i="${i}" data-k="n" value="${esc(x.n)}" aria-label="資産名"></td><td><input data-i="${i}" data-k="now" type="number" inputmode="decimal" value="${esc(x.now)}" aria-label="現在"></td><td><input data-i="${i}" data-k="tgt" type="number" inputmode="decimal" value="${esc(x.tgt)}" aria-label="5年後"></td><td><button class="link" data-del="${i}" aria-label="行を削除">×</button></td></tr>`).join('')}
+$('arows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==null)return;plan().rows[+t.dataset.i][t.dataset.k]=t.value;calc();save()});
+$('arows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;plan().rows.splice(+d,1);drawRows();calc();save()});
+$('addrow').onclick=()=>{plan().rows.push({n:'',now:'',tgt:''});drawRows();save()};
+FIELDS.forEach(f=>$('p_'+f).addEventListener('input',e=>{plan()[f]=e.target.value;calc();save()}));
+const chart={d:null,draw(){const s=$('chart'),d=this.d;if(!d)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const st=plan().start||thisM,act=Object.entries(S.months).map(([m,v])=>({k:mIdx(st,m),a:num(v.assets)})).filter(o=>o.a&&o.k>=0&&o.k<=60);
+ const L=52,R=W<480?62:84,T=14,B=26,max=Math.max(1,...d.res.flatMap(x=>x.s.path),d.goal||0,...act.map(o=>o.a))*1.08;
+ const x=i=>L+(W-L-R)*i/5,y=v=>T+(H-T-B)*(1-v/max),raw=max/5,p10=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*p10).find(k=>k>=raw);let g='';
+ for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+ for(let i=0;i<=5;i++)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${i?i+'年後':'現在'}</text>`;
+ if(d.goal)g+=`<line x1="${L}" x2="${W-R}" y1="${y(d.goal)}" y2="${y(d.goal)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${L+6}" y="${y(d.goal)-6}" style="fill:var(--ink)">必要資産 ${short(d.goal)}</text>`;
+ d.res.forEach(({t,s})=>{g+=`<polyline fill="none" stroke="${t[2]}" stroke-width="${t[3]}" stroke-linejoin="round" points="${s.path.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><text x="${x(5)+7}" y="${y(s.fin)+4}" style="fill:var(--ink);font-weight:700">${short(s.fin)}</text>`});
+ act.forEach(o=>{g+=`<circle cx="${x(o.k/12)}" cy="${y(o.a)}" r="3.5" fill="var(--ink)"/>`});
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="5年間の資産推移">${g}</svg>`}};
+new ResizeObserver(()=>chart.draw()).observe($('chart'));
+function calc(){const p=P();$('a_now').textContent=man(p.now);$('a_tgt').textContent=man(p.tgt);
+ const tiers=[['最低限',num(plan().n1),'var(--q1)',2],['中',num(plan().n2),'var(--slate)',2.5],['目標',num(plan().n3),'var(--red)',4]];
+ const res=tiers.map(t=>({t,s:sim(t[1],p)})),goal=p.need||p.tgt,rq=reqPeople(goal,p);
+ $('k_need').textContent=p.need?man(p.need):'—';$('k_gap').textContent=p.need?man(Math.max(0,p.need-p.now)):'—';
+ $('k_fin').textContent=p.now||num(plan().n3)?man(res[2].s.fin):'—';$('k_req').textContent=rq==null?'—':`年${rq}人（月${(rq/12).toFixed(1)}人）`;
+ $('scen').innerHTML=res.map(({t,s})=>`<tr><td>${t[0]}</td><td>${t[1]||'—'}</td><td>${man(s.rev)}</td><td><b>${man(s.fin)}</b></td><td>${goal?Math.round(s.fin/goal*100)+'%':'—'}</td></tr>`).join('');
+ $('insight').textContent=(goal&&p.perHead?(res[2].s.fin>=goal?'目標シナリオで必要資産に届く計算です。最低限・中のシナリオでどこまで行けるかも確認しておきましょう。':`目標シナリオでは必要資産の${Math.round(res[2].s.fin/goal*100)}%にとどまります。人数を年${rq??'?'}人に増やすか、単価・上位商品の割合・手残り率を見直す必要があります。`):'空欄を埋めると、5年後の資産と必要な受講者数が自動で計算されます。')+'（手残り率は空欄なら35%、利回りは5%、倍率は10倍で計算）';
+ chart.d={res,goal};chart.draw()}
+
+let mM=thisM;
+function monthOpts(){const s=plan().start||thisM,list=[];for(let k=0;k<60;k++)list.push(addM(s,k));if(!list.includes(mM))list.unshift(mM);
+ $('m_month').innerHTML=list.map(m=>`<option value="${m}"${m===mM?' selected':''}>${m.replace('-','年')}月</option>`).join('')}
+$('m_month').onchange=e=>{mM=e.target.value;fillMonth()};
+function fillMonth(){monthOpts();const v=S.months[mM]||{};['assets','people','rev'].forEach(f=>$('m_'+f).value=v[f]??'');monthKs();hist()}
+['assets','people','rev'].forEach(f=>$('m_'+f).addEventListener('input',e=>{const v={...(S.months[mM]||{})};v[f]=e.target.value;if(!v.assets&&!v.people&&!v.rev)delete S.months[mM];else S.months[mM]=v;save();monthKs();hist();chart.draw()}));
+function monthKs(){const a=num($('m_assets').value),{goalPct,planPct,pl}=pcts(a,mM),yi=Math.min(4,Math.max(0,Math.floor(mIdx(plan().start||thisM,mM)/12))),mp=num(plan().n3)*RAMP[yi]/12;
+ $('s_plan').textContent=planPct!=null?planPct+'%':'—';$('s_goal').textContent=goalPct!=null?goalPct+'%':'—';
+ $('m_ks').innerHTML=`<div class="k"><span>この月の計画（目標シナリオ）</span><strong>${pl?man(pl):'—'}</strong></div><div class="k hot"><span>計画との差</span><strong>${a&&pl?(a-pl>=0?'+':'−')+man(Math.abs(a-pl)):'—'}</strong></div><div class="k"><span>成約（実績／計画）</span><strong>${$('m_people').value||'—'}人<small style="font-size:14px;color:var(--mute)">／${mp?mp.toFixed(1):'—'}人</small></strong></div><div class="k"><span>不足額（必要資産まで）</span><strong>${a&&P().need?man(Math.max(0,P().need-a)):'—'}</strong></div>`}
+function hist(){const ms=Object.keys(S.months).sort().reverse();$('hist').innerHTML=ms.length?ms.map(m=>{const v=S.months[m],{planPct,pl}=pcts(num(v.assets),m);return `<tr><td>${m.replace('-','/')}</td><td>${v.assets?man(num(v.assets)):'—'}</td><td>${man(pl)}</td><td>${planPct!=null?planPct+'%':'—'}</td><td>${v.people||'—'}</td><td>${v.rev?man(num(v.rev)):'—'}</td></tr>`}).join(''):'<tr><td colspan="6" class="note">まだ記録がありません。上の欄に今月の数字を入れると、ここに履歴が残ります。</td></tr>'}
+
+$('ai_copy').onclick=async()=>{const p=P(),a=num($('m_assets').value),{goalPct,planPct,pl}=pcts(a,mM);
+ const t=`あなたは経営者向けの資産形成・事業づくりの壁打ちパートナーです。率直に、具体的に答えてください。投資商品の個別推奨や断定的な将来予測はしないでください。
+
+【5年計画】欲しい年間所得 ${man(num(plan().income))} / 必要資産 ${man(p.need)} / 開始時の資産 ${man(p.now)}
+ビジネス：単価${man(p.price)}、上位商品${man(p.up)}（移行率${num(plan().uprate)}%）、手残り率${Math.round(p.keep*100)}%、目標 年${num(plan().n3)}人、想定利回り${Math.round(p.r*1000)/10}%
+【${mM.replace('-','年')}月の実績】総資産 ${a?man(a):'未入力'}（この月の計画 ${man(pl)}、計画比 ${planPct??'-'}%、必要資産に対する達成率 ${goalPct??'-'}%）、成約 ${$('m_people').value||'未入力'}人、売上 ${$('m_rev').value?man(num($('m_rev').value)):'未入力'}
+【前月のコミットメント】（ここに書く）
+【良かったこと】（ここに書く）
+【課題】（ここに書く）
+【来月のコミットメント案】（ここに書く）
+
+次の形式で、全体で500字以内にまとめてください。
+■ 今月のひとこと診断（2行）
+■ 考えてほしい問い（3つ。数字と課題に踏み込む具体的な問い）
+■ 来月の打ち手の提案（2つ。行動レベルで）
+■ コミットメント案へのコメント（測れる形になっているか）`;
+ $('ai_txt').value=t;try{await navigator.clipboard.writeText(t);$('ai_stat').textContent='コピーしました'}catch(e){$('ai_txt').select();$('ai_stat').textContent='下の文面を選択してコピーしてください'}};
+
+$('exp').onclick=()=>{const blob=new Blob([JSON.stringify({app:'roadmap5y',v:1,savedAt:new Date().toISOString(),...S},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'_roadmap_backup.json';document.body.appendChild(a);a.click();a.remove();$('bstat').textContent='書き出しました。ダウンロードフォルダを確認してください。'};
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='roadmap5y'||!d.plan)throw 0;
+ S={plan:{...S.plan,...d.plan},months:d.months||{}};save();fillPlan();fillMonth();$('bstat').textContent='読み込みました（'+(d.savedAt||'').slice(0,10)+' 時点のデータ）'}catch(err){$('bstat').textContent='このファイルは読み込めませんでした。書き出したバックアップファイルを選んでください。'}e.target.value=''};
+
+function show(t){if(!['plan','month','backup'].includes(t))t='plan';['plan','month','backup'].forEach(x=>$('t-'+x).hidden=x!==t);document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));if(t==='month')fillMonth();if(t==='plan')chart.draw()}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+fillPlan();status();show(location.hash.slice(1));
+}
+</script>
+</body></html>
