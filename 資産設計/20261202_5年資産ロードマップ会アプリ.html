@@ -1,0 +1,383 @@
+<title>5年資産ロードマップ会</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shared money workbook for a small study group, checked monthly
+   IDEA the participant's own workbook page: blanks to fill, figures that answer back
+   PICTURE the 5-year asset path chart (3 scenarios vs goal line) that redraws as blanks are filled
+   COLOUR white ground, ink #121212, red #e3120b for the goal/self, slate #2e6f8e support, pale #e3ecf0 panels
+   TYPE Noto Serif JP 700 display + Noto Sans JP text
+   LAYOUT laptop: tab bar, form column left + sticky chart/figures right; phone: tabs, chart, then form */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--rule:light-dark(#d9dee2,#2a3a43);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--pale:light-dark(#e3ecf0,#18262e);--q1:light-dark(#b7c3cb,#4a5c66);--q2:light-dark(#7e94a2,#6f8896);--field:light-dark(#fff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+h1{font:700 clamp(26px,3.6vw,40px)/1.2 "Noto Serif JP",serif;margin:0}
+.who{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.who img{width:26px;height:26px;border-radius:50%}
+nav{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-top:18px}
+nav a{padding:10px 16px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav a.on{color:var(--ink);border-color:var(--red)}
+h2{font:700 clamp(20px,2.3vw,26px)/1.3 "Noto Serif JP",serif;margin:0 0 4px}
+h3{font-size:16px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--rule)}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.side{position:sticky;top:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--q2);border-radius:4px;padding:8px 10px;width:100%}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--slate);outline-offset:1px}
+textarea{min-height:76px;resize:vertical}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
+.u{position:relative}.u input{padding-right:3.2em;text-align:right}.u span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:4px 6px 6px 0;border-bottom:1.5px solid var(--ink)}
+.tbl td{padding:5px 6px 5px 0;border-bottom:1px solid var(--rule)}
+.tbl td:first-child input{text-align:left}
+.tbl tfoot td{font-weight:700;padding-top:8px;white-space:nowrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:4px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--q2)}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--slate);font:inherit;font-size:14px;cursor:pointer;padding:4px}
+.fig{position:relative;height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+.ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.k{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule)}
+.k span{display:block;font-size:13px;color:var(--mute)}
+.k strong{font:700 clamp(21px,2.4vw,27px)/1.25 "Noto Serif JP",serif;white-space:nowrap}
+.k.hot strong{color:var(--red)}
+.scen{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.scen th,.scen td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.scen th{font-size:13px;color:var(--mute);font-weight:500}
+.scen th:first-child,.scen td:first-child{text-align:left}
+.note{font-size:13px;color:var(--mute)}
+.panel{background:var(--pale);padding:16px 18px;border-radius:4px}
+.status{font-size:14px;color:var(--mute);min-height:1.6em}
+.bar{height:10px;background:var(--pale);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{border-top:3px solid var(--ink);padding-top:12px}
+.card.me{border-color:var(--red)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ch img{width:34px;height:34px;border-radius:50%}
+.ch b{font-size:17px}
+.pcts{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+.pcts b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+dl{margin:0}dt{font-size:13px;color:var(--mute);margin-top:8px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.prev{font-size:13px;color:var(--mute);background:var(--pale);padding:6px 10px;margin-top:8px;border-radius:4px;white-space:pre-wrap}
+.cm{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.c{font-size:14px;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.c img{width:22px;height:22px;border-radius:50%;margin-top:2px}
+.c p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.c small{color:var(--mute)}
+.cf{display:flex;gap:8px;margin-top:8px}.cf input{font-size:15px}
+.ai{white-space:pre-wrap;line-height:1.75;font-size:15px}
+.steps{margin:0;padding-left:1.3em}.steps li{margin:6px 0}
+.ht{width:100%;border-collapse:collapse;font-size:14px}
+.ht th,.ht td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ht th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:1.5px solid var(--ink)}
+.ok{color:var(--slate);font-weight:700}.ng{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--q2);border-radius:4px}
+.msel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.msel select{width:auto}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(max-width:600px){nav a{padding:8px 10px;font-size:15px}.ht thead{display:none}.ht tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.ht td{border:0;padding:2px 0}.ht td::before{content:attr(data-l)"：";color:var(--mute);font-size:12px}}
+</style>
+
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <div><h1>5年資産ロードマップ会</h1><p class="sub" style="margin:4px 0 0">ワークの空欄を埋めて、毎月1回、数字と振り返りを持ち寄る</p></div>
+  <div class="who" id="who"></div>
+</div>
+<div class="wrap"><nav id="nav">
+  <a href="#plan" data-t="plan">① 私の設計</a><a href="#checkin" data-t="checkin">② 月次チェックイン</a><a href="#group" data-t="group">③ みんなの振り返り</a><a href="#host" data-t="host">④ 会の進行</a>
+</nav></div></header>
+
+<main class="band"><div class="wrap">
+<div class="status" id="gstat"></div>
+
+<section id="t-plan">
+ <div class="grid">
+  <div>
+   <h2>ワーク：5年後の設計図</h2>
+   <p class="sub">単位はすべて万円。金額はあなただけが見られる場所に自動保存され、主催者を含む他の人からは見えません。</p>
+   <h3 style="border:0;padding:0;margin-top:6px">① 5年後に欲しい年間の所得</h3>
+   <div class="f">
+    <div><label for="p_income">年間所得</label><div class="u"><input id="p_income" type="number" inputmode="decimal" placeholder="例 5000"><span>万円</span></div></div>
+    <div><label for="p_mult">倍率（×10＝利回り10%）</label><div class="u"><input id="p_mult" type="number" inputmode="decimal" placeholder="10"><span>倍</span></div></div>
+    <div><label for="p_start">開始月</label><input id="p_start" type="month"></div>
+   </div>
+   <h3>② 資産：現在と5年後の内訳</h3>
+   <div class="scroll"><table class="tbl"><thead><tr><th style="width:40%">資産</th><th>現在</th><th>5年後の目標</th><th></th></tr></thead><tbody id="arows"></tbody>
+   <tfoot><tr><td>合計</td><td id="a_now">0</td><td id="a_tgt">0</td><td></td></tr></tfoot></table></div>
+   <button class="link" id="addrow">＋ 行を追加</button>
+   <div class="f" style="margin-top:10px">
+    <div><label for="p_sale">不動産売却の手取り（任意）</label><div class="u"><input id="p_sale" type="number" inputmode="decimal" placeholder="0"><span>万円</span></div></div>
+    <div><label for="p_saley">売却する年</label><select id="p_saley"><option value="0">売却しない</option><option value="1">1年目</option><option value="2">2年目</option><option value="3">3年目</option><option value="4">4年目</option><option value="5">5年目</option></select></div>
+    <div><label for="p_yield">投資の利回り（年）</label><div class="u"><input id="p_yield" type="number" inputmode="decimal" placeholder="5"><span>%</span></div></div>
+   </div>
+   <h3>③ ビジネス：種銭づくり</h3>
+   <div class="f">
+    <div><label for="p_price">商品の単価</label><div class="u"><input id="p_price" type="number" inputmode="decimal" placeholder="例 100"><span>万円</span></div></div>
+    <div><label for="p_up">上位商品の単価</label><div class="u"><input id="p_up" type="number" inputmode="decimal" placeholder="例 300"><span>万円</span></div></div>
+    <div><label for="p_uprate">上位に進む割合</label><div class="u"><input id="p_uprate" type="number" inputmode="decimal" placeholder="例 35"><span>%</span></div></div>
+    <div><label for="p_keep">手残り率（売上比）</label><div class="u"><input id="p_keep" type="number" inputmode="decimal" placeholder="35"><span>%</span></div></div>
+   </div>
+   <p class="note" style="margin:8px 0 4px">年間の受講者数（年平均）。1年目は少なく、後半ほど増える想定（0.5→0.9→1.0→1.2→1.4倍）で計算します。</p>
+   <div class="f">
+    <div><label for="p_n1">最低限</label><div class="u"><input id="p_n1" type="number" inputmode="numeric" placeholder="例 5"><span>人/年</span></div></div>
+    <div><label for="p_n2">中</label><div class="u"><input id="p_n2" type="number" inputmode="numeric" placeholder="例 40"><span>人/年</span></div></div>
+    <div><label for="p_n3">目標</label><div class="u"><input id="p_n3" type="number" inputmode="numeric" placeholder="例 80"><span>人/年</span></div></div>
+   </div>
+   <p class="status" id="pstat"></p>
+  </div>
+  <aside class="side">
+   <div class="fig" id="chart"></div>
+   <div class="legend"><span><i style="background:var(--q1)"></i>最低限</span><span><i style="background:var(--slate)"></i>中</span><span><i style="background:var(--red);height:4px"></i>目標（月次チェックインの計画線）</span><span><i style="background:var(--ink);height:1px"></i>必要資産</span></div>
+   <div class="ks">
+    <div class="k hot"><span>必要な資産（所得×倍率）</span><strong id="k_need">—</strong></div>
+    <div class="k"><span>不足額（必要資産−現在）</span><strong id="k_gap">—</strong></div>
+    <div class="k"><span>目標シナリオの5年後</span><strong id="k_fin">—</strong></div>
+    <div class="k"><span>必要資産に届く受講者数</span><strong id="k_req">—</strong></div>
+   </div>
+   <table class="scen"><thead><tr><th>シナリオ</th><th>人/年</th><th>5年の売上</th><th>5年後の資産</th><th>達成率</th></tr></thead><tbody id="scen"></tbody></table>
+   <p class="note" id="insight"></p>
+  </aside>
+ </div>
+</section>
+
+<section id="t-checkin" hidden>
+ <div class="msel"><h2 style="margin:0">月次チェックイン</h2><select id="c_month" aria-label="対象月"></select></div>
+ <div class="grid">
+  <div>
+   <p class="sub">金額は本人だけが見られます。グループに共有されるのは<b>達成率（%）と振り返りの文章だけ</b>です。</p>
+   <div class="f">
+    <div><label for="c_assets">今月末の総資産</label><div class="u"><input id="c_assets" type="number" inputmode="decimal"><span>万円</span></div></div>
+    <div><label for="c_people">今月の成約人数</label><div class="u"><input id="c_people" type="number" inputmode="numeric"><span>人</span></div></div>
+    <div><label for="c_rev">今月の売上</label><div class="u"><input id="c_rev" type="number" inputmode="decimal"><span>万円</span></div></div>
+   </div>
+   <div class="prev" id="c_prev" hidden></div>
+   <div style="display:grid;gap:12px;margin-top:14px">
+    <div><label for="c_good">良かったこと・進んだこと</label><textarea id="c_good"></textarea></div>
+    <div><label for="c_issue">課題・うまくいかなかったこと</label><textarea id="c_issue"></textarea></div>
+    <div><label for="c_commit">来月のコミットメント（来月の会で確認します）</label><textarea id="c_commit"></textarea></div>
+    <div><label for="c_ask">みんなに相談したいこと（任意）</label><textarea id="c_ask" style="min-height:56px"></textarea></div>
+   </div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center"><button class="btn red" id="c_save">保存してグループに共有</button><span class="status" id="cstat"></span></div>
+  </div>
+  <aside class="side">
+   <div class="ks" id="c_ks"></div>
+   <div class="panel" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>AI壁打ち</b><button class="btn ghost" id="ai_go">今月の内容で壁打ちする</button></div>
+    <p class="note" style="margin:6px 0 0">あなたの計画・今月の数字・振り返りをClaudeに送り、問いかけと来月の行動の提案を受け取ります。結果はあなただけが見られます。</p>
+    <div class="ai" id="ai_out" style="margin-top:10px"></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="t-group" hidden>
+ <div class="msel"><h2 style="margin:0">みんなの振り返り</h2><select id="g_month" aria-label="対象月"></select></div>
+ <p class="sub">金額は表示されません。%は「5年後の必要資産に対する達成率」と「今月時点の計画に対する進み具合」です。灰色の枠は、各自が前月に書いたコミットメントです。</p>
+ <div class="cards" id="g_cards"></div>
+</section>
+
+<section id="t-host" hidden>
+ <div class="msel"><h2 style="margin:0">会の進行</h2><select id="h_month" aria-label="対象月"></select></div>
+ <div class="grid">
+  <div>
+   <div class="scroll"><table class="ht"><thead><tr><th>参加者</th><th>提出</th><th>前月のコミットメント</th><th>来月のコミットメント</th><th>相談</th></tr></thead><tbody id="h_rows"></tbody></table></div>
+  </div>
+  <aside class="side panel">
+   <b>進行の流れ（目安60分）</b>
+   <ol class="steps">
+    <li>チェックイン：一言ずつ近況（5分）</li>
+    <li>各自の発表：前月のコミットメントの結果 → 達成率 → 良かったこと・課題（1人5分）</li>
+    <li>相談タイム：「相談したいこと」がある人から壁打ち（20分）</li>
+    <li>来月のコミットメントを1人1つ宣言（5分）</li>
+    <li>会の後：③の画面で互いにコメント</li>
+   </ol>
+   <p class="note" id="h_sum"></p>
+  </aside>
+ </div>
+</section>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const man=v=>{v=Math.round(v);return Math.abs(v)>=10000?(v/10000).toFixed(2).replace(/\.?0+$/,'')+'億円':v.toLocaleString()+'万円'};
+const RAMP=[0.5,0.9,1,1.2,1.4];
+const DEF_ROWS=['預金','株・投資信託','債券','iDeCo','NISA','暗号資産','保険','その他'];
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const addM=(m,k)=>{const [y,mo]=m.split('-').map(Number);return ym(new Date(y,mo-1+k,1))};
+const mIdx=(s,m)=>{const [a,b]=s.split('-').map(Number),[c,d]=m.split('-').map(Number);return (c-a)*12+(d-b)};
+const thisM=ym(new Date());
+let db=null,user=null,uid=null,owner=false,canWrite=true;
+let plan={income:'',mult:'',start:thisM,rows:DEF_ROWS.map(n=>({n,now:'',tgt:''})),sale:'',saley:'0',yield:'',price:'',up:'',uprate:'',keep:'',n1:'',n2:'',n3:''};
+let months={},shared={},talk={},tab='plan';
+
+/* ---------- model ---------- */
+function P(){const r=num(plan.yield||5)/100,keep=num(plan.keep||35)/100,price=num(plan.price),up=num(plan.up),ur=num(plan.uprate)/100;
+ const now=plan.rows.reduce((s,x)=>s+num(x.now),0),tgt=plan.rows.reduce((s,x)=>s+num(x.tgt),0);
+ const need=num(plan.income)*num(plan.mult||10);return {r,keep,price,up,ur,now,tgt,need,sale:num(plan.sale),saley:+plan.saley||0,perHead:price+ur*up}}
+function sim(people,p){p=p||P();let a=p.now;const path=[a];let rev=0;
+ for(let y=0;y<5;y++){const ppl=people*RAMP[y],rv=ppl*p.perHead;rev+=rv;a=a*(1+p.r)+rv*p.keep*(1+p.r/2)+(p.saley===y+1?p.sale:0);path.push(a)}
+ return {path,rev,fin:a}}
+function reqPeople(target,p){if(!(target>0)||!(p.perHead>0))return null;if(sim(0,p).fin>=target)return 0;let lo=0,hi=100000;
+ for(let i=0;i<60;i++){const m=(lo+hi)/2;sim(m,p).fin<target?lo=m:hi=m}return hi>=99999?null:Math.ceil(hi)}
+function planAt(m){const p=P(),k=mIdx(plan.start||thisM,m);const path=sim(num(plan.n3),p).path;
+ if(k<=0)return path[0];if(k>=60)return path[5];const y=Math.floor(k/12),f=(k%12)/12,a=path[y],b=path[y+1];return a>0&&b>0?a*Math.pow(b/a,f):a+(b-a)*f}
+
+/* ---------- plan tab ---------- */
+const FIELDS=['income','mult','start','sale','saley','yield','price','up','uprate','keep','n1','n2','n3'];
+function fillPlan(){FIELDS.forEach(f=>{$('p_'+f).value=plan[f]??''});drawRows();calc()}
+function drawRows(){$('arows').innerHTML=plan.rows.map((x,i)=>`<tr><td><input data-i="${i}" data-k="n" value="${esc(x.n)}" aria-label="資産名"></td><td><input data-i="${i}" data-k="now" type="number" inputmode="decimal" value="${esc(x.now)}" aria-label="現在"></td><td><input data-i="${i}" data-k="tgt" type="number" inputmode="decimal" value="${esc(x.tgt)}" aria-label="5年後"></td><td><button class="link" data-del="${i}" aria-label="行を削除">×</button></td></tr>`).join('')}
+$('arows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==null)return;plan.rows[+t.dataset.i][t.dataset.k]=t.value;calc();queueSave()});
+$('arows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;plan.rows.splice(+d,1);drawRows();calc();queueSave()});
+$('addrow').onclick=()=>{plan.rows.push({n:'',now:'',tgt:''});drawRows();queueSave()};
+FIELDS.forEach(f=>$('p_'+f).addEventListener('input',e=>{plan[f]=e.target.value;calc();queueSave()}));
+function calc(){const p=P();$('a_now').textContent=man(p.now);$('a_tgt').textContent=man(p.tgt);
+ const tiers=[['最低限',num(plan.n1),'var(--q1)',2],['中',num(plan.n2),'var(--slate)',2.5],['目標',num(plan.n3),'var(--red)',4]];
+ const res=tiers.map(t=>({t,s:sim(t[1],p)}));const goal=p.need||p.tgt;
+ $('k_need').textContent=p.need?man(p.need):'—';$('k_gap').textContent=p.need?man(Math.max(0,p.need-p.now)):'—';
+ $('k_fin').textContent=p.now||num(plan.n3)?man(res[2].s.fin):'—';
+ const rq=reqPeople(goal,p);$('k_req').textContent=rq==null?'—':`年${rq}人（月${(rq/12).toFixed(1)}人）`;
+ $('scen').innerHTML=res.map(({t,s})=>`<tr><td>${t[0]}</td><td>${t[1]||'—'}</td><td>${man(s.rev)}</td><td><b>${man(s.fin)}</b></td><td>${goal?Math.round(s.fin/goal*100)+'%':'—'}</td></tr>`).join('');
+ let ins='';if(goal&&p.perHead){const f=res[2].s.fin;ins=f>=goal?'目標シナリオで必要資産に届く計算です。最低限・中のシナリオでどこまで行けるかも確認しておきましょう。':`目標シナリオでは必要資産の${Math.round(f/goal*100)}%にとどまります。人数を年${rq??'?'}人に増やすか、単価・上位商品の割合・手残り率を見直す必要があります。`}
+ else ins='空欄を埋めると、5年後の資産と必要な受講者数が自動で計算されます。';
+ $('insight').textContent=ins+'（手残り率は空欄なら35%、利回りは5%、倍率は10倍で計算）';
+ chart.data={res,goal};chart.draw()}
+const chart={data:null,draw(){const s=$('chart'),d=this.data;if(!d)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=52,R=W<480?62:84,T=14,B=26,vals=d.res.flatMap(x=>x.s.path).concat(d.goal||0);const max=Math.max(1,...vals)*1.08;
+ const x=i=>L+(W-L-R)*i/5,y=v=>T+(H-T-B)*(1-v/max);const step=niceStep(max);let g='';
+ for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${short(v)}</text>`;
+ for(let i=0;i<=5;i++)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${i?i+'年後':'現在'}</text>`;
+ if(d.goal)g+=`<line x1="${L}" x2="${W-R}" y1="${y(d.goal)}" y2="${y(d.goal)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${L+6}" y="${y(d.goal)-6}" style="fill:var(--ink)">必要資産 ${short(d.goal)}</text>`;
+ d.res.forEach(({t,s})=>{g+=`<polyline fill="none" stroke="${t[2]}" stroke-width="${t[3]}" stroke-linejoin="round" points="${s.path.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><text x="${x(5)+7}" y="${y(s.fin)+4}" style="fill:var(--ink);font-weight:700">${short(s.fin)}</text>`});
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="5年間の資産推移">${g}</svg>`}};
+function niceStep(m){const raw=m/5,p=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(k=>k*p).find(k=>k>=raw)}
+function short(v){return v>=10000?(v/10000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'億':Math.round(v).toLocaleString()+'万'}
+const ro=new ResizeObserver(()=>chart.draw());ro.observe($('chart'));
+
+/* ---------- saving (one write in flight per doc) ---------- */
+let saveT=null,saving=false,dirty=false;
+function queueSave(){if(!db||!uid)return;$('pstat').textContent='入力中…';clearTimeout(saveT);saveT=setTimeout(savePlan,900)}
+async function savePlan(){if(saving){dirty=true;return}saving=true;try{await db.doc(`data/users/${uid}/plan`).set({...plan,at:Date.now()});$('pstat').textContent='保存しました（あなただけが見られます）'}catch(e){$('pstat').textContent=writeErr(e)}saving=false;if(dirty){dirty=false;savePlan()}}
+function writeErr(e){return e&&e.code==='invalid_argument'?'保存できませんでした。主催者に「投稿者（Contributor）」以上の権限をもらってください。':e&&e.code==='quota_exceeded'?'保存容量の上限に達しました。主催者に連絡してください。':'保存できませんでした。少し待ってからもう一度お試しください。'}
+
+/* ---------- month selectors ---------- */
+function monthOpts(sel,val){const s=plan.start||thisM,list=[];for(let k=0;k<60;k++)list.push(addM(s,k));if(!list.includes(val))list.unshift(val);
+ sel.innerHTML=list.map(m=>`<option value="${m}"${m===val?' selected':''}>${m.replace('-','年')}月</option>`).join('')}
+let cM=thisM,gM=thisM,hM=thisM;
+$('c_month').onchange=e=>{cM=e.target.value;fillCheckin()};$('g_month').onchange=e=>{gM=e.target.value;renderGroup()};$('h_month').onchange=e=>{hM=e.target.value;renderHost()};
+
+/* ---------- checkin ---------- */
+const CF=['assets','people','rev','good','issue','commit','ask'];
+function fillCheckin(){monthOpts($('c_month'),cM);const pv=months[cM]||{},sh=(shared[uid]?.months||{})[cM]||{};
+ CF.forEach(f=>{$('c_'+f).value=(['good','issue','commit','ask'].includes(f)?sh[f]:pv[f])??''});
+ const prevC=(shared[uid]?.months||{})[addM(cM,-1)]?.commit;$('c_prev').hidden=!prevC;$('c_prev').textContent=prevC?'前月のコミットメント：'+prevC:'';
+ $('ai_out').textContent=pv.ai||'';ckKs()}
+function pcts(assets,m){const p=P(),goal=p.need||p.tgt,pl=planAt(m);return {goalPct:goal&&assets?Math.round(assets/goal*1000)/10:null,planPct:pl&&assets?Math.round(assets/pl*1000)/10:null,pl}}
+function ckKs(){const a=num($('c_assets').value),{goalPct,planPct,pl}=pcts(a,cM),mp=num(plan.n3)?num(plan.n3)*RAMP[Math.min(4,Math.max(0,Math.floor(mIdx(plan.start||thisM,cM)/12)))]/12:0;
+ $('c_ks').innerHTML=`<div class="k"><span>今月時点の計画（目標シナリオ）</span><strong>${pl?man(pl):'—'}</strong></div><div class="k hot"><span>計画に対する進み具合</span><strong>${planPct!=null?planPct+'%':'—'}</strong></div><div class="k"><span>必要資産に対する達成率</span><strong>${goalPct!=null?goalPct+'%':'—'}</strong></div><div class="k"><span>今月の成約（計画）</span><strong>${$('c_people').value||'—'}人<small style="font-size:14px;color:var(--mute)">／${mp?mp.toFixed(1):'—'}人</small></strong></div>`}
+['c_assets','c_people'].forEach(i=>$(i).addEventListener('input',ckKs));
+$('c_save').onclick=async()=>{if(!db||!uid){$('cstat').textContent='claude.aiにサインインして開くと保存できます';return}
+ const btn=$('c_save');btn.disabled=true;$('cstat').textContent='保存中…';
+ const pv={...(months[cM]||{}),assets:$('c_assets').value,people:$('c_people').value,rev:$('c_rev').value,at:Date.now()};
+ const {goalPct,planPct}=pcts(num(pv.assets),cM);
+ const entry={goalPct,planPct,good:$('c_good').value.trim(),issue:$('c_issue').value.trim(),commit:$('c_commit').value.trim(),ask:$('c_ask').value.trim(),at:Date.now()};
+ try{await db.doc(`data/users/${uid}/plan`).collection('months').doc(cM).set(pv);months[cM]=pv;
+  const mine={months:{...(shared[uid]?.months||{}),[cM]:entry}};await db.doc('checkins/'+uid).set(mine);
+  $('cstat').textContent='保存しました。③の画面でみんなに共有されています'}catch(e){$('cstat').textContent=writeErr(e)}btn.disabled=false};
+
+/* ---------- AI ---------- */
+let sample=null;
+$('ai_go').onclick=async()=>{const out=$('ai_out');if(!sample){out.textContent='このビューではAI壁打ちを使えません（claude.ai上で開いてください）';return}
+ const p=P(),a=num($('c_assets').value),{goalPct,planPct,pl}=pcts(a,cM);const prev=(shared[uid]?.months||{})[addM(cM,-1)]?.commit||'なし';
+ const prompt=`あなたは経営者向けの資産形成・事業づくりの壁打ちパートナーです。日本語で、相手を尊重しつつ率直に答えてください。投資商品の個別推奨や断定的な将来予測はしないこと。
+
+【5年計画】欲しい年間所得 ${man(num(plan.income))} / 必要資産 ${man(p.need)} / 開始時の資産 ${man(p.now)}
+ビジネス：単価${man(p.price)}、上位商品${man(p.up)}（移行率${num(plan.uprate)}%）、手残り率${Math.round(p.keep*100)}%、目標 年${num(plan.n3)}人、想定利回り${Math.round(p.r*1000)/10}%
+【${cM}の実績】総資産 ${a?man(a):'未入力'}（今月時点の計画 ${man(pl)}、計画比 ${planPct??'-'}%、必要資産に対する達成率 ${goalPct??'-'}%）、成約 ${$('c_people').value||'未入力'}人、売上 ${$('c_rev').value?man(num($('c_rev').value)):'未入力'}
+【前月のコミットメント】${prev}
+【良かったこと】${$('c_good').value||'未記入'}
+【課題】${$('c_issue').value||'未記入'}
+【来月のコミットメント案】${$('c_commit').value||'未記入'}
+
+次の形式で、全体で500字以内にまとめてください。
+■ 今月のひとこと診断（2行）
+■ 考えてほしい問い（3つ。数字と課題に踏み込む具体的な問い）
+■ 来月の打ち手の提案（2つ。行動レベルで）
+■ コミットメント案へのコメント（測れる形になっているか）`;
+ out.textContent='考えています…';$('ai_go').disabled=true;
+ try{const r=await sample(prompt,{cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text;
+  if(db&&uid){const pv={...(months[cM]||{}),ai:r.text,at:Date.now()};try{await db.doc(`data/users/${uid}/plan`).collection('months').doc(cM).set(pv);months[cM]=pv}catch(e){}}}
+ catch(e){out.textContent=e.code==='not_granted'?'AI壁打ちが許可されていません。ページの権限設定から許可できます。':e.code==='rate_limited'?'利用が混み合っています。しばらくしてからお試しください。':(e.text||'うまく応答できませんでした。少し待ってからもう一度お試しください。')}
+ $('ai_go').disabled=false};
+
+/* ---------- group ---------- */
+const members=()=>Object.keys(shared);
+let gTok=0;
+async function renderGroup(){monthOpts($('g_month'),gM);const tok=++gTok;const ids=members().filter(id=>shared[id]?.months?.[gM]);
+ if(!db){$('g_cards').innerHTML='<div class="empty">claude.aiで開くと、参加者の振り返りが表示されます。</div>';return}
+ if(!ids.length){$('g_cards').innerHTML=`<div class="empty">${gM.replace('-','年')}月の振り返りはまだありません。②の画面で保存すると、ここに表示されます。</div>`;return}
+ ids.sort((a,b)=>(a===uid?-1:b===uid?1:0));
+ const cms=[];Object.entries(talk).forEach(([au,d])=>Object.entries(d.items||{}).forEach(([cid,c])=>{if(c.month===gM)cms.push({...c,au,cid})}));cms.sort((a,b)=>a.at-b.at);
+ const ps=user?await user.profiles([...new Set(ids.concat(cms.map(c=>c.au)))]):{};if(tok!==gTok)return;
+ const nm=id=>esc(ps[id]?.name||'参加者'),av=id=>esc(ps[id]?.avatarUrl||'');
+ $('g_cards').innerHTML=ids.map(id=>{const e=shared[id].months[gM],prev=shared[id].months[addM(gM,-1)]?.commit;
+  const bar=(l,v)=>`<span>${l}</span><div class="bar"><i style="width:${Math.min(100,Math.max(0,v??0))}%"></i></div><b>${v!=null?esc(v)+'%':'—'}</b>`;
+  const mine=cms.filter(c=>c.to===id);
+  return `<article class="card${id===uid?' me':''}"><div class="ch">${av(id)?`<img src="${av(id)}" alt="">`:''}<b>${nm(id)}${id===uid?'（あなた）':''}</b></div>
+  <div class="pcts">${bar('計画比',e.planPct)}${bar('必要資産比',e.goalPct)}</div>
+  ${prev?`<div class="prev">前月のコミットメント：${esc(prev)}</div>`:''}
+  <dl>${e.good?`<dt>良かったこと</dt><dd>${esc(e.good)}</dd>`:''}${e.issue?`<dt>課題</dt><dd>${esc(e.issue)}</dd>`:''}${e.commit?`<dt>来月のコミットメント</dt><dd><b>${esc(e.commit)}</b></dd>`:''}${e.ask?`<dt>相談したいこと</dt><dd>${esc(e.ask)}</dd>`:''}</dl>
+  <div class="cm">${mine.map(c=>`<div class="c">${av(c.au)?`<img src="${av(c.au)}" alt="">`:''}<div><small>${nm(c.au)}</small><p>${esc(c.text)}</p>${c.au===uid||owner?`<button class="link" data-dc="${esc(c.au)}|${esc(c.cid)}">削除</button>`:''}</div></div>`).join('')}
+  <form class="cf" data-to="${esc(id)}"><input name="t" placeholder="コメントする" aria-label="コメント" maxlength="600"><button class="btn ghost" style="min-height:40px;padding:6px 14px">送信</button></form></div></article>`}).join('')}
+$('g_cards').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,t=f.t.value.trim();if(!t||!db||!uid)return;f.t.disabled=true;
+ const cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const items={...(talk[uid]?.items||{}),[cid]:{to:f.dataset.to,month:gM,text:t,at:Date.now()}};
+ try{await db.doc('talk/'+uid).set({items});f.t.value=''}catch(err){alertMsg(writeErr(err))}f.t.disabled=false});
+$('g_cards').addEventListener('click',async e=>{const d=e.target.dataset.dc;if(!d)return;const [au,cid]=d.split('|');const items={...(talk[au]?.items||{})};delete items[cid];
+ try{await db.doc('talk/'+au).set({items})}catch(err){alertMsg(writeErr(err))}});
+const busyC=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest('#g_cards')&&a.value)};
+function alertMsg(m){$('gstat').textContent=m}
+
+/* ---------- host ---------- */
+async function renderHost(){monthOpts($('h_month'),hM);const ids=members();if(!ids.length){$('h_rows').innerHTML='<tr><td colspan="5" class="note">まだ参加者のチェックインがありません。</td></tr>';$('h_sum').textContent='';return}
+ const ps=user?await user.profiles(ids):{};let done=0;
+ $('h_rows').innerHTML=ids.map(id=>{const m=shared[id].months||{},e=m[hM],pv=m[addM(hM,-1)];if(e)done++;
+  return `<tr><td data-l="参加者"><b>${esc(ps[id]?.name||'参加者')}</b></td><td data-l="提出">${e?'<span class="ok">済</span>':'<span class="ng">未</span>'}</td><td data-l="前月のコミットメント">${esc(pv?.commit||'—')}</td><td data-l="来月のコミットメント">${esc(e?.commit||'—')}</td><td data-l="相談">${esc(e?.ask||'')}</td></tr>`}).join('');
+ $('h_sum').textContent=`${hM.replace('-','年')}月の提出：${done} / ${ids.length}人（一度でもチェックインした人を参加者として数えています）`}
+
+/* ---------- tabs ---------- */
+function show(t){if(!['plan','checkin','group','host'].includes(t))t='plan';tab=t;['plan','checkin','group','host'].forEach(x=>$('t-'+x).hidden=x!==t);
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+ if(t==='checkin')fillCheckin();if(t==='group')renderGroup();if(t==='host')renderHost();if(t==='plan')chart.draw()}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- boot ---------- */
+fillPlan();show(location.hash.slice(1));
+$('gstat').textContent='読み込み中…';
+(async()=>{
+ const cu=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+ [db,user,sample]=await Promise.all([cu('db'),cu('user'),cu('sample')]);
+ if(user){const me=await user.me();uid=me.id;owner=me.isOwner;$('who').innerHTML=`<img src="${esc(me.avatarUrl)}" alt=""><span>${esc(me.name||'あなた')}${owner?'（主催者）':''}</span>`;
+  const cw=await user.can('data.write');if(cw===false){canWrite=false}}
+ if(!db||!uid){$('gstat').textContent='保存機能を使うには、claude.aiにサインインしてこのページを開いてください。計算はこのまま試せます。';return}
+ if(!canWrite)$('gstat').textContent='閲覧のみの権限です。入力を保存するには、主催者に「投稿者（Contributor）」権限をもらってください。';
+ const timer=setTimeout(()=>{if($('gstat').textContent==='読み込み中…')$('gstat').textContent='データにまだ接続できません。通信状況を確認してください。'},10000);
+ try{const s=await db.doc(`data/users/${uid}/plan`).get();if(s.exists){const d=s.data();plan={...plan,...d,rows:Array.isArray(d.rows)&&d.rows.length?d.rows.map(r=>({...r})):plan.rows}}
+  const ms=await db.doc(`data/users/${uid}/plan`).collection('months').get();ms.docs.forEach(d=>months[d.id]=d.data())}catch(e){}
+ clearTimeout(timer);if(canWrite)$('gstat').textContent='';fillPlan();show(tab);
+ db.collection('checkins').onSnapshot(q=>{shared={};q.docs.forEach(d=>shared[d.id]=d.data());if(tab==='group'&&!busyC())renderGroup();if(tab==='host')renderHost();if(tab==='checkin'&&!document.activeElement?.closest('#t-checkin'))fillCheckin()},()=>{});
+ db.collection('talk').onSnapshot(q=>{talk={};q.docs.forEach(d=>talk[d.id]=d.data());if(tab==='group'&&!busyC())renderGroup()},()=>{});
+})();
+}
+</script>
